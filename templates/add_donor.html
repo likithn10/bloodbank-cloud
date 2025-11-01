@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Donor</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="add">
+  {% if message %}
+  <div class="toast">{{ message }}</div>
+  {% endif %}
+
+  <div class="container">
+    <h2>➕ Add Donor</h2>
+
+    <form method="post">
+      <label>Name:</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+
+<label>Blood Group:</label>
+<select name="blood_group" required>
+  <option disabled selected>Select your blood group</option>
+  <option value="A+">A+</option>
+  <option value="A-">A-</option>
+  <option value="B+">B+</option>
+  <option value="B-">B-</option>
+  <option value="O+">O+</option>
+  <option value="O-">O-</option>
+  <option value="AB+">AB+</option>
+  <option value="AB-">AB-</option>
+</select>
+
+<label>Location:</label>
+<input type="text" name="location" placeholder="Enter your location" required>
+
+<label>Mobile Number:</label>
+<input type="text" name="mobile" placeholder="Enter your mobile number" required>
+
+<label>Price:</label>
+<select name="price" id="price" required>
+  <option value="Free">Free</option>
+</select>
+
+
+<script>
+const priceSelect = document.getElementById("price");
+const bloodGroupSelect = document.querySelector('select[name="blood_group"]');
+
+const prices = {
+  "A+": [
+    { label: "Free", value: "Free" },
+    { label: "₹1,000 – ₹1,500", value: "1200" }
+  ],
+  "O+": [
+    { label: "Free", value: "Free" },
+    { label: "₹1,000 – ₹1,500", value: "1200" }
+  ],
+  "B+": [
+    { label: "Free", value: "Free" },
+    { label: "₹2,000 – ₹3,000", value: "2500" }
+  ],
+  "O-": [
+    { label: "Free", value: "Free" },
+    { label: "₹2,000 – ₹3,000", value: "2500" }
+  ],
+  "A-": [
+    { label: "Free", value: "Free" },
+    { label: "₹2,000 – ₹3,000", value: "2500" }
+  ],
+  "AB+": [
+    { label: "Free", value: "Free" },
+    { label: "₹4,000 – ₹6,000", value: "5000" }
+  ],
+  "AB-": [
+    { label: "Free", value: "Free" },
+    { label: "₹4,000 – ₹6,000", value: "5000" }
+  ]
+};
+
+bloodGroupSelect.addEventListener("change", function () {
+  const group = this.value;
+  priceSelect.innerHTML = "";
+
+  prices[group].forEach(option => {
+    const opt = document.createElement("option");
+    opt.value = option.value;
+    opt.textContent = option.label;
+    priceSelect.appendChild(opt);
+  });
+});
+</script>
+
+      <input type="submit" value="Add Donor" class="primary-btn">
+    </form>
+
+    <a href="/" class="button back">⬅ Back to Home</a>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer>© 2025 Blood Bank Cloud | Donate Blood, Save Life ❤️</footer>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Donor</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="search">
+
+  <div class="container">
+    <h2>🔍 Search Donor</h2>
+
+    <form method="post">
+      <label>Blood Group:</label>
+<select name="blood_group" required>
+  <option disabled selected>Select blood group</option>
+  <option value="A+">A+</option>
+  <option value="A-">A-</option>
+  <option value="B+">B+</option>
+  <option value="B-">B-</option>
+  <option value="O+">O+</option>
+  <option value="O-">O-</option>
+  <option value="AB+">AB+</option>
+  <option value="AB-">AB-</option>
+</select>
+
+
+      <label>Location:</label>
+      <input type="text" name="location" placeholder="Enter location" required>
+
+      <input type="submit" value="Search" class="primary-btn">
+    </form>
+
+    {% if donors %}
+      <h3>Results</h3>
+      <ul>
+        {% for donor in donors %}
+          <li>
+            <strong>{{ donor.name }}</strong> — {{ donor.blood_group }} <br>
+            📍 {{ donor.location }} <br>
+            📞 {{ donor.mobile }} <br>
+            💰 {{ donor.price }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elif request.method == 'POST' %}
+      <p>No donors found.</p>
+    {% endif %}
+
+    <a href="/" class="button back">⬅ Back to Home</a>
+  </div>
+
+  <footer>© 2025 Blood Bank Cloud | Donate Blood, Save Life ❤️</footer>
+
+</body>
+</html>
