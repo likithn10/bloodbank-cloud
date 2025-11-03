@@ -50,8 +50,8 @@ body.search {
 /* MAIN CONTAINER */
 .container {
   width: 90%;
-  max-width: 520px;
-  padding: 35px;
+  max-width: 540px;     /* ✅ slightly bigger */
+  padding: 45px;        /* ✅ improved spacing */
   border-radius: 20px;
   backdrop-filter: blur(10px) saturate(180%);
   background: rgba(255, 255, 255, 0.12);
@@ -74,42 +74,27 @@ select {
   padding: 14px;
   margin-top: 12px;
   border-radius: 12px;
-  border: none;
+  border: 1px solid #aaa;   /* ✅ visible */
   font-size: 16px;
   outline: none;
   transition: all 0.3s ease;
   cursor: pointer;
-  color: #fff;
-  backdrop-filter: blur(8px);
-}
 
-/* PAGE-THEME INPUT COLOR */
-body.home input,
-body.home select {
-  background-color: rgba(60, 30, 110, 0.45);
-  box-shadow: 0 0 10px rgba(60, 30, 110, 0.85);
-}
-body.add input,
-body.add select {
-  background-color: rgba(21, 130, 110, 0.45);
-  box-shadow: 0 0 10px rgba(21, 130, 110, 0.85);
-}
-body.search input,
-body.search select {
-  background-color: rgba(0, 110, 180, 0.45);
-  box-shadow: 0 0 10px rgba(0, 110, 180, 0.85);
+  /* ✅ New — readable styles */
+  background: #fff !important;
+  color: #000 !important;
 }
 
 /* PLACEHOLDER */
 input::placeholder {
-  color: rgba(255,255,255,0.9);
+  color: #555 !important;   /* ✅ visible */
   opacity: 1;
   font-style: italic;
 }
 
 /* SELECT PLACEHOLDER */
 select option[disabled] {
-  color: rgba(255,255,255,0.75);
+  color: #555;
   font-style: italic;
 }
 
@@ -209,7 +194,7 @@ form { margin-bottom: 40px; }
 
 body.search .container,
 body.add .container {
-  padding-bottom: 60px;
+  padding-bottom: 70px; /* ✅ bigger */
 }
 
 /* FOOTER */
@@ -222,9 +207,17 @@ footer {
   opacity: 0.9;
 }
 
-/* MOBILE */
+/* ✅ MOBILE FIX */
 @media (max-width: 480px) {
+
   .container {
-    padding: 25px;
+    width: 95%;
+    max-width: 95%;
+    padding: 35px !important; /* bigger box for home */
+  }
+
+  input[type="text"], select {
+    padding: 16px;
+    font-size: 17px;
   }
 }
